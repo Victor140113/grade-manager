@@ -23,11 +23,7 @@ public class GradeManagerController {
     @PostMapping("/grade-manager")
     public ResponseEntity<CreateGMResponse> createGM(@RequestBody CreateGMRequest data){
 
-        try{
-            return ResponseEntity.status(HttpStatus.CREATED).body(service.createGM(data));
-        }catch (InputIsEmptyException e){
-            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createGM(data));
 
     }
 
@@ -35,13 +31,8 @@ public class GradeManagerController {
     @DeleteMapping("/grade-manager/{gmId}")
     public ResponseEntity<?> deleteGM(@PathVariable Long gmId){
 
-        try{
-            service.deleteGM(gmId);
-            return ResponseEntity.ok().build();
-        }catch (GMNotFoundException e){
-            System.out.println(e);
-            return ResponseEntity.notFound().build();
-        }
+        service.deleteGM(gmId);
+        return ResponseEntity.ok().build();
     }
 
     @CrossOrigin(origins = "http://localhost:63342")
