@@ -6,20 +6,18 @@ import com.api.grade_manager.dto.response.GradeManagerResponse;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.InputIsEmptyException;
 import com.api.grade_manager.service.GradeManagerService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 public class GradeManagerController {
 
     private final GradeManagerService service;
-
-    public GradeManagerController(GradeManagerService service) {
-        this.service = service;
-    }
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager")

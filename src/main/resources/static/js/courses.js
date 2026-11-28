@@ -48,6 +48,10 @@ form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
+    if(valueInput.value <= 0 || dataInput.value.trim() === "") {
+        return;
+    }
+
     const targetType = form.dataset.type;
     const targetId = form.dataset.id;
 

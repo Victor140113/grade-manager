@@ -6,20 +6,18 @@ import com.api.grade_manager.dto.response.CreateCourseResponse;
 import com.api.grade_manager.exception.CourseNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
 import com.api.grade_manager.service.CourseService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 public class CourseController {
 
     private final CourseService service;
-
-    public CourseController(CourseService service) {
-        this.service = service;
-    }
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager/semester/{semesterId}/course")

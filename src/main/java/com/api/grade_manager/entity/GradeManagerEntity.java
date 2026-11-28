@@ -1,10 +1,18 @@
 package com.api.grade_manager.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "grade_manager")
 public class GradeManagerEntity {
@@ -18,35 +26,4 @@ public class GradeManagerEntity {
     @OneToMany(mappedBy = "gm", cascade = CascadeType.REMOVE)
     private List<SemesterEntity> semestre = new ArrayList<>();
 
-    public GradeManagerEntity() {
-    }
-
-    public GradeManagerEntity(String nome, List<SemesterEntity> semestre) {
-        this.nome = nome;
-        this.semestre = semestre;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public List<SemesterEntity> getSemestre() {
-        return semestre;
-    }
-
-    public void setSemestre(List<SemesterEntity> semestre) {
-        this.semestre = semestre;
-    }
 }
