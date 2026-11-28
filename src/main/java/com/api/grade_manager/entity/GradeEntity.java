@@ -1,10 +1,18 @@
 package com.api.grade_manager.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "grade")
 public class GradeEntity {
@@ -22,15 +30,6 @@ public class GradeEntity {
     @ManyToOne
     private CourseEntity course;
 
-    public GradeEntity() {
-    }
-
-    public GradeEntity(Double value, List<GradeUpdateEntity> updates, Integer bim) {
-        this.value = value;
-        this.updates = updates;
-        this.bim = bim;
-    }
-
     public GradeEntity(Double value, Integer bim) {
             this.value = value;
             this.bim = bim;
@@ -47,43 +46,4 @@ public class GradeEntity {
         this.value -= update.getValue();
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Double getValue() {
-        return value;
-    }
-
-    public void setValue(Double value) {
-        this.value = value;
-    }
-
-    public List<GradeUpdateEntity> getUpdates() {
-        return updates;
-    }
-
-    public Integer getBim() {
-        return bim;
-    }
-
-    public void setBim(Integer bim) {
-        this.bim = bim;
-    }
-
-    public CourseEntity getCourse() {
-        return course;
-    }
-
-    public void setCourse(CourseEntity courseEntity) {
-        this.course = courseEntity;
-    }
-
-    public void setUpdates(List<GradeUpdateEntity> updates) {
-        this.updates = updates;
-    }
 }

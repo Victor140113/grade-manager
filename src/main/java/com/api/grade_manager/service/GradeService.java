@@ -3,16 +3,14 @@ package com.api.grade_manager.service;
 import com.api.grade_manager.entity.CourseEntity;
 import com.api.grade_manager.entity.GradeEntity;
 import com.api.grade_manager.repository.GradeRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+@AllArgsConstructor
 @Service
 public class GradeService {
 
     private final GradeRepository database;
-
-    public GradeService(GradeRepository database) {
-        this.database = database;
-    }
 
     // Métodos Internos
 

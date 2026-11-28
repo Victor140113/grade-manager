@@ -10,6 +10,7 @@ import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.GUNotFoundException;
 import com.api.grade_manager.exception.GradeNotFoundException;
 import com.api.grade_manager.service.GradeUpdateService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,14 +18,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 public class GradeUpdateController {
 
     private final GradeUpdateService service;
-
-    public GradeUpdateController(GradeUpdateService service) {
-        this.service = service;
-    }
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager/semester/course/grade/{gradeId}/grade-update")

@@ -7,18 +7,16 @@ import com.api.grade_manager.entity.GradeManagerEntity;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.InputIsEmptyException;
 import com.api.grade_manager.repository.GradeManagerRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@AllArgsConstructor
 @Service
 public class GradeManagerService {
 
     private final GradeManagerRepository database;
-
-    public GradeManagerService(GradeManagerRepository database) {
-        this.database = database;
-    }
 
     // Métodos Externos
 

@@ -6,20 +6,18 @@ import com.api.grade_manager.dto.response.SemesterResponse;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
 import com.api.grade_manager.service.SemesterService;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@AllArgsConstructor
 @RestController
 public class SemesterController {
 
     private final SemesterService service;
-
-    public SemesterController(SemesterService service) {
-        this.service = service;
-    }
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager/{gmId}/semester")

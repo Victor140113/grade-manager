@@ -11,22 +11,18 @@ import com.api.grade_manager.entity.SemesterEntity;
 import com.api.grade_manager.exception.CourseNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
 import com.api.grade_manager.repository.CourseRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@AllArgsConstructor
 @Service
 public class CourseService {
 
     private final CourseRepository database;
     private final SemesterService semesterService;
     private final GradeService gradeService;
-
-    public CourseService(CourseRepository database, SemesterService semesterService, GradeService gradeService) {
-        this.database = database;
-        this.semesterService = semesterService;
-        this.gradeService = gradeService;
-    }
 
     // Métodos Externos
 

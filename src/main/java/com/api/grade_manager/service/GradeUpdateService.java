@@ -10,20 +10,17 @@ import com.api.grade_manager.entity.GradeUpdateEntity;
 import com.api.grade_manager.exception.GUNotFoundException;
 import com.api.grade_manager.exception.GradeNotFoundException;
 import com.api.grade_manager.repository.GradeUpdateRepository;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@AllArgsConstructor
 @Service
 public class GradeUpdateService {
 
     private final GradeUpdateRepository database;
     private final GradeService gradeService;
-
-    public GradeUpdateService(GradeUpdateRepository database, GradeService gradeService) {
-        this.database = database;
-        this.gradeService = gradeService;
-    }
 
     // Métodos Externos
 
