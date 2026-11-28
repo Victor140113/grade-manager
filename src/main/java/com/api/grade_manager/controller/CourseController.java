@@ -23,26 +23,15 @@ public class CourseController {
     @PostMapping("/grade-manager/semester/{semesterId}/course")
     public ResponseEntity<CreateCourseResponse> createCourse(@RequestBody CreateCourseRequest data, @PathVariable Long semesterId){
 
-        try{
-            CreateCourseResponse course = service.createCourse(data, semesterId);
-            return ResponseEntity.status(HttpStatus.CREATED).body(course);
-        }catch (SemesterNotFoundException e){
-            System.out.println(e);
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createCourse(data, semesterId));
     }
 
     @CrossOrigin(origins = "http://localhost:63342")
     @DeleteMapping("/grade-manager/semester/{semesterId}/course/{courseId}")
     public ResponseEntity<?> deleteCourse(@PathVariable Long courseId, @PathVariable Long semesterId){
 
-        try{
-            service.deleteCourse(courseId, semesterId);
-            return ResponseEntity.ok().build();
-        }catch (CourseNotFoundException | SemesterNotFoundException e){
-            System.out.println(e);
-            return ResponseEntity.notFound().build();
-        }
+        service.deleteCourse(courseId, semesterId);
+        return ResponseEntity.ok().build();
     }
 
     @CrossOrigin(origins = "http://localhost:63342")
