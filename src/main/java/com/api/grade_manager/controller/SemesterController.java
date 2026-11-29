@@ -6,6 +6,7 @@ import com.api.grade_manager.dto.response.SemesterResponse;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
 import com.api.grade_manager.service.SemesterService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class SemesterController {
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager/{gmId}/semester")
-    public ResponseEntity<CreateSemesterResponse> createSemester(@RequestBody CreateSemesterRequest data, @PathVariable Long gmId){
+    public ResponseEntity<CreateSemesterResponse> createSemester(@RequestBody @Valid CreateSemesterRequest data, @PathVariable Long gmId){
 
         try {
             CreateSemesterResponse semesterResponse = service.createSemester(data, gmId);

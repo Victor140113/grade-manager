@@ -6,6 +6,7 @@ import com.api.grade_manager.dto.response.CreateGUResponse;
 import com.api.grade_manager.dto.response.GradeUpdateResponse;
 import com.api.grade_manager.dto.response.PutGUResponse;
 import com.api.grade_manager.service.GradeUpdateService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class GradeUpdateController {
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager/semester/course/grade/{gradeId}/grade-update")
-    public ResponseEntity<CreateGUResponse> createGradeUpdate(@RequestBody CreateGURequest data, @PathVariable Long gradeId){
+    public ResponseEntity<CreateGUResponse> createGradeUpdate(@RequestBody @Valid CreateGURequest data, @PathVariable Long gradeId){
 
         CreateGUResponse gradeUpdate = service.createGradeUpdate(data, gradeId);
         return ResponseEntity.status(HttpStatus.CREATED).body(gradeUpdate);
@@ -44,7 +45,7 @@ public class GradeUpdateController {
     }
 
     @PutMapping("/grade-manager/semester/course/grade/{gradeId}/grade-update/{guId}")
-    public ResponseEntity<PutGUResponse> putGradeUpdate(@RequestBody PutGURequest data, @PathVariable Long guId, @PathVariable Long gradeId){
+    public ResponseEntity<PutGUResponse> putGradeUpdate(@RequestBody @Valid PutGURequest data, @PathVariable Long guId, @PathVariable Long gradeId){
 
         PutGUResponse gu = service.putGradeUpdate(data, guId, gradeId);
         return ResponseEntity.ok(gu);

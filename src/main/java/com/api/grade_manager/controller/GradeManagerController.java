@@ -6,6 +6,7 @@ import com.api.grade_manager.dto.response.GradeManagerResponse;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.InputIsEmptyException;
 import com.api.grade_manager.service.GradeManagerService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class GradeManagerController {
 
     @CrossOrigin(origins = "http://localhost:63342")
     @PostMapping("/grade-manager")
-    public ResponseEntity<CreateGMResponse> createGM(@RequestBody CreateGMRequest data){
+    public ResponseEntity<CreateGMResponse> createGM(@RequestBody @Valid CreateGMRequest data){
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.createGM(data));
 
