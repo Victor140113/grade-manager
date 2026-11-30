@@ -45,3 +45,33 @@ O sistema deve apresentar informações que permitam ao estudante acompanhar seu
 O sistema deve permitir que o usuário estabeleça metas pessoais de desempenho, definindo notas alvo para suas disciplinas e acompanhando seu progresso em relação a elas.
 
 As metas são independentes dos critérios de aprovação definidos pelo gerenciador de notas.
+
+## 2. Usuários e contas
+
+### RF09 — Cadastro de usuários
+
+O sistema deve permitir que estudantes criem contas individuais informando nome, endereço de e-mail e senha.
+
+### RF10 — Gerenciamento de informações da conta
+
+O sistema deve permitir que o usuário consulte e altere seu nome, endereço de e-mail e senha.
+
+As alterações de endereço de e-mail e senha devem exigir um mecanismo de verificação de identidade que impeça modificações não autorizadas.
+
+### RF11 — Recuperação de senha
+
+O sistema deve permitir que o usuário recupere o acesso à sua conta caso esqueça sua senha, por meio de um processo seguro de redefinição.
+
+### RF12 — Exclusão de conta
+
+O sistema deve permitir que o usuário solicite a exclusão de sua conta, removendo também os dados acadêmicos associados a ela.
+
+Registros financeiros e transacionais poderão ser preservados quando sua conservação for exigida pela legislação aplicável.
+
+### RF13 — Isolamento dos dados dos usuários
+
+O sistema deve garantir que cada usuário tenha acesso somente aos seus próprios dados acadêmicos e informações de conta, impedindo que outros usuários visualizem ou modifiquem esses dados sem autorização.
+
+### RF14 — Autenticação de usuários
+
+O sistema deve permitir que usuários acessem suas contas por meio de endereço de e-mail e senha, mantendo a sessão ativa até que o usuário encerre a sessão ou ela expire.
