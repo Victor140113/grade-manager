@@ -75,3 +75,37 @@ O sistema deve garantir que cada usuário tenha acesso somente aos seus próprio
 ### RF14 — Autenticação de usuários
 
 O sistema deve permitir que usuários acessem suas contas por meio de endereço de e-mail e senha, mantendo a sessão ativa até que o usuário encerre a sessão ou ela expire.
+
+## 3. Planos e Assinaturas
+
+### RF15 — Consulta de planos
+
+O sistema deve permitir que os usuários consultem os planos disponíveis e suas respectivas funcionalidades.
+
+### RF16 — Contratação de planos
+
+O sistema deve permitir que os usuários contratem planos pagos por meio de assinaturas com cobrança recorrente mensal.
+
+### RF17 — Gerenciamento de assinaturas
+
+O sistema deve permitir que os usuários consultem o plano atual, seu status e as informações relacionadas à assinatura.
+
+### RF18 — Alteração de plano
+
+O sistema deve permitir que os usuários alterem seu plano, podendo escolher entre as opções disponíveis.
+
+### RF19 — Cancelamento de assinatura
+
+O sistema deve permitir que os usuários cancelem suas assinaturas. Após o cancelamento, os benefícios do plano contratado devem permanecer disponíveis até o fim do período já pago.
+
+### RF20 — Encerramento por falta de pagamento
+
+Caso uma cobrança não seja paga, o sistema deve encerrar a assinatura ao término do período já quitado, sem conceder período adicional de tolerância. O usuário deve retornar ao plano gratuito.
+
+### RF21 — Processamento de pagamentos
+
+O sistema deve permitir o processamento e o acompanhamento dos pagamentos relacionados às assinaturas.
+
+### RF22 — Reembolsos
+
+O sistema deve permitir a realização de reembolsos nas situações aplicáveis, respeitando os direitos do consumidor e a legislação vigente.
