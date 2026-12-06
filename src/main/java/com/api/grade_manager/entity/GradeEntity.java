@@ -22,7 +22,7 @@ public class GradeEntity {
     private Long id;
 
     private Double value;
-    private Integer bim;
+    private Integer position;
 
     @OneToMany(mappedBy = "grade", cascade = CascadeType.REMOVE)
     private List<GradeUpdateEntity> updates = new ArrayList<>();
@@ -30,9 +30,9 @@ public class GradeEntity {
     @ManyToOne
     private CourseEntity course;
 
-    public GradeEntity(Double value, Integer bim) {
+    public GradeEntity(Double value, Integer position) {
             this.value = value;
-            this.bim = bim;
+            this.position = position;
     }
 
     public void addValue(GradeUpdateEntity update){

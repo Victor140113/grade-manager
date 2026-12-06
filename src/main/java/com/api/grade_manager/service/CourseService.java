@@ -32,7 +32,7 @@ public class CourseService {
         if (semester == null) throw new SemesterNotFoundException(" Semestre não encontrado!");
 
         CourseEntity course = new CourseEntity();
-        course.setNome(data.getName());
+        course.setName(data.getName());
         course.getGrades().add(new GradeEntity(null, 1));
         course.getGrades().add(new GradeEntity(null, 2));
         course.setPeriod(semester);
@@ -43,7 +43,7 @@ public class CourseService {
         gradeService.saveGradeOnCourse(course.getGrades().getFirst(), course);
         gradeService.saveGradeOnCourse(course.getGrades().getLast(), course);
 
-        return new CreateCourseResponse(course.getNome());
+        return new CreateCourseResponse(course.getName());
     }
 
     public void deleteCourse(Long courseId, Long semesterId) {
@@ -64,10 +64,10 @@ public class CourseService {
         List<CourseEntity> courseEntities = database.findAllBySemesterId(semesterId);
         List<CourseResponse> courseResponse = courseEntities.stream().map(course -> new CourseResponse(
                         course.getId(),
-                        course.getNome(),
+                        course.getName(),
                         course.getGrades().stream().map(grade -> new GradeResponse(
                                         grade.getId(),
-                                        grade.getValue(), grade.getBim(),
+                                        grade.getValue(), grade.getPosition(),
                                         grade.getUpdates().stream().map(gradeUpdate -> new GradeUpdateResponse(
                                                         gradeUpdate.getId(),
                                                         gradeUpdate.getDescription(), gradeUpdate.getValue(),
