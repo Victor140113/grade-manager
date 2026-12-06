@@ -24,6 +24,6 @@ public class GradeManagerEntity {
     private String nome;
 
     @OneToMany(mappedBy = "gm", cascade = CascadeType.REMOVE)
-    private List<SemesterEntity> semestre = new ArrayList<>();
+    private List<PeriodEntity> semestre = new ArrayList<>();
 
 }

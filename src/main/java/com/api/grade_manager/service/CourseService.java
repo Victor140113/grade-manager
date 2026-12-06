@@ -7,7 +7,7 @@ import com.api.grade_manager.dto.response.GradeResponse;
 import com.api.grade_manager.dto.response.GradeUpdateResponse;
 import com.api.grade_manager.entity.CourseEntity;
 import com.api.grade_manager.entity.GradeEntity;
-import com.api.grade_manager.entity.SemesterEntity;
+import com.api.grade_manager.entity.PeriodEntity;
 import com.api.grade_manager.exception.CourseNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
 import com.api.grade_manager.repository.CourseRepository;
@@ -28,14 +28,14 @@ public class CourseService {
 
     public CreateCourseResponse createCourse(CreateCourseRequest data, Long semesterId) {
 
-        SemesterEntity semester = semesterService.getSemesterById(semesterId);
+        PeriodEntity semester = semesterService.getSemesterById(semesterId);
         if (semester == null) throw new SemesterNotFoundException(" Semestre não encontrado!");
 
         CourseEntity course = new CourseEntity();
         course.setNome(data.getName());
         course.getGrades().add(new GradeEntity(null, 1));
         course.getGrades().add(new GradeEntity(null, 2));
-        course.setSemester(semester);
+        course.setPeriod(semester);
         semester.getCourse().add(course);
 
         database.save(course);
@@ -48,7 +48,7 @@ public class CourseService {
 
     public void deleteCourse(Long courseId, Long semesterId) {
 
-        SemesterEntity semester = semesterService.getSemesterById(semesterId);
+        PeriodEntity semester = semesterService.getSemesterById(semesterId);
         if (semester == null) throw new SemesterNotFoundException(" Semestre não encontrado!");
 
         CourseEntity course = database.findByIdAndSemesterId(courseId, semester.getId());
@@ -76,7 +76,7 @@ public class CourseService {
                                                 .toList()
                                 ))
                                 .toList(),
-                        course.getSemester().getId(),
+                        course.getPeriod().getId(),
                         calculateAVG(course.getGrades().get(0).getValue(), course.getGrades().get(1).getValue())
                 ))
                 .toList();

@@ -27,6 +27,6 @@ public class CourseEntity {
     private List<GradeEntity> grades = new ArrayList<>();
 
     @ManyToOne
-    private SemesterEntity semester;
+    private PeriodEntity period;
 
 }

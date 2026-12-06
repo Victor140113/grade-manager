@@ -14,19 +14,19 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
-@Table(name = "semester")
-public class SemesterEntity {
+@Table(name = "period")
+public class PeriodEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nome;
+    private String name;
 
     @ManyToOne
     private GradeManagerEntity gm;
 
-    @OneToMany(mappedBy = "semester", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "period", cascade = CascadeType.REMOVE)
     private List<CourseEntity> course = new ArrayList<>();
 
 }
