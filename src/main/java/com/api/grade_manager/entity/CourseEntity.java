@@ -21,12 +21,12 @@ public class CourseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nome;
+    private String name;
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.REMOVE)
     private List<GradeEntity> grades = new ArrayList<>();
 
     @ManyToOne
-    private SemesterEntity semester;
+    private PeriodEntity period;
 
 }
