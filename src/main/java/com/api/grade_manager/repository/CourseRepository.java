@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface CourseRepository extends JpaRepository<CourseEntity, Long> {
 
-    public CourseEntity findByIdAndSemesterId(Long id, Long semesterId);
-    public List<CourseEntity> findAllBySemesterId(Long semesterId);
+    public CourseEntity findByIdAndPeriodId(Long id, Long periodId);
+    public List<CourseEntity> findAllByPeriodId(Long periodId);
 }

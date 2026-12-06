@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
@@ -19,7 +21,7 @@ public class GradeUpdateEntity {
     private Long id;
 
     private String description;
-    private Double value;
+    private BigDecimal value;
 
     @ManyToOne
     private GradeEntity grade;

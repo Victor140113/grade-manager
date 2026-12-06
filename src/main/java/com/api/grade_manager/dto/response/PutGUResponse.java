@@ -4,12 +4,14 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @AllArgsConstructor
 @Getter
 @Setter
 public class PutGUResponse {
 
     private String description;
-    private Double value;
+    private BigDecimal value;
 
 }
