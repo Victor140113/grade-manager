@@ -14,6 +14,8 @@ import com.api.grade_manager.repository.CourseRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 @AllArgsConstructor
@@ -36,7 +38,7 @@ public class CourseService {
         course.getGrades().add(new GradeEntity(null, 1));
         course.getGrades().add(new GradeEntity(null, 2));
         course.setPeriod(semester);
-        semester.getCourse().add(course);
+        semester.getCourses().add(course);
 
         database.save(course);
 
@@ -51,17 +53,17 @@ public class CourseService {
         PeriodEntity semester = semesterService.getSemesterById(semesterId);
         if (semester == null) throw new SemesterNotFoundException(" Semestre não encontrado!");
 
-        CourseEntity course = database.findByIdAndSemesterId(courseId, semester.getId());
+        CourseEntity course = database.findByIdAndPeriodId(courseId, semester.getId());
         if (course == null) throw new CourseNotFoundException(" Curso não encontrado!");
 
-        semester.getCourse().remove(course);
+        semester.getCourses().remove(course);
         database.delete(course);
 
     }
 
     public List<CourseResponse> getCourseList(Long semesterId) {
 
-        List<CourseEntity> courseEntities = database.findAllBySemesterId(semesterId);
+        List<CourseEntity> courseEntities = database.findAllByPeriodId(semesterId);
         List<CourseResponse> courseResponse = courseEntities.stream().map(course -> new CourseResponse(
                         course.getId(),
                         course.getName(),
@@ -90,17 +92,17 @@ public class CourseService {
         return database.findById(id).orElse(null);
     }
 
-    public Double calculateAVG(Double grade1, Double grade2) {
+    public BigDecimal calculateAVG(BigDecimal grade1, BigDecimal grade2) {
 
-        Double avg;
+
 
         if (grade1 != null && grade2 != null) {
-            avg = (grade1 + grade2) / 2;
+            BigDecimal avg = new BigDecimal(grade1.toString());
+            avg = avg.add(grade2).divide(BigDecimal.valueOf(2), 3, RoundingMode.HALF_UP);
             return avg;
         } else {
             return null;
         }
-
     }
 
 }

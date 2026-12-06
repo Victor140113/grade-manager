@@ -24,9 +24,10 @@ public class PeriodEntity {
     private String name;
 
     @ManyToOne
+    @JoinColumn(name = "grade_manager_id")
     private GradeManagerEntity gm;
 
     @OneToMany(mappedBy = "period", cascade = CascadeType.REMOVE)
-    private List<CourseEntity> course = new ArrayList<>();
+    private List<CourseEntity> courses = new ArrayList<>();
 
 }

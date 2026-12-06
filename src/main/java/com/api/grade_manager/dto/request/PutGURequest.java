@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
+
 @AllArgsConstructor
 @Getter
 @Setter
@@ -17,6 +19,6 @@ public class PutGURequest {
 
     @NotNull(message = "A nota não pode estar vazia!")
     @PositiveOrZero(message = "O valor da nota deve ser maior ou igual a 0!")
-    private Double value;
+    private BigDecimal value;
 
 }

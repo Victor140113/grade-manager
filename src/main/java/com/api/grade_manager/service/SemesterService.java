@@ -55,7 +55,7 @@ public class SemesterService {
 
     public List<SemesterResponse> getSemesterList(Long gmId){
 
-        return database.findAllByGmId(gmId).stream().map(semester -> new SemesterResponse(semester.getName(), semester.getId(), semester.getCourse().size())).toList();
+        return database.findAllByGmId(gmId).stream().map(semester -> new SemesterResponse(semester.getName(), semester.getId(), semester.getCourses().size())).toList();
     }
 
     // Métodos Internos

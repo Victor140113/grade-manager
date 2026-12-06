@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @AllArgsConstructor
@@ -15,6 +16,6 @@ public class CourseResponse {
     private String name;
     private List<GradeResponse> gradeResponses;
     private Long semesterId;
-    private Double avg;
+    private BigDecimal avg;
 
 }

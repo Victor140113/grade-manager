@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,9 +28,9 @@ public class GradeManagerEntity {
     @Enumerated(EnumType.STRING)
     private PeriodType periodType = PeriodType.BIMESTER;
 
-    private Double passingAverage;
+    private BigDecimal passingAverage;
 
-    private Double objectiveAverage;
+    private BigDecimal objectiveAverage;
 
     private Integer minGradeScale;
 

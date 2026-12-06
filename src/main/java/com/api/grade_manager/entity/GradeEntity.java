@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,7 +22,7 @@ public class GradeEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private Double value;
+    private BigDecimal value;
     private Integer position;
 
     @OneToMany(mappedBy = "grade", cascade = CascadeType.REMOVE)
@@ -30,20 +31,20 @@ public class GradeEntity {
     @ManyToOne
     private CourseEntity course;
 
-    public GradeEntity(Double value, Integer position) {
+    public GradeEntity(BigDecimal value, Integer position) {
             this.value = value;
             this.position = position;
     }
 
     public void addValue(GradeUpdateEntity update){
 
-        if(this.value == null) this.value = 0.0;
+        if(this.value == null) this.value = BigDecimal.ZERO;
 
-        this.value += update.getValue();
+        this.value = this.value.add(update.getValue());
     }
 
     public void subtractValue(GradeUpdateEntity update){
-        this.value -= update.getValue();
+        this.value = this.value.subtract(update.getValue());
     }
 
 }
