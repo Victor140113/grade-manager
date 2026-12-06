@@ -1,5 +1,6 @@
 package com.api.grade_manager.entity;
 
+import com.api.grade_manager.enums.PeriodType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -21,9 +22,20 @@ public class GradeManagerEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nome;
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    private PeriodType periodType = PeriodType.BIMESTER;
+
+    private Double passingAverage;
+
+    private Double objectiveAverage;
+
+    private Integer minGradeScale;
+
+    private Integer maxGradeScale;
 
     @OneToMany(mappedBy = "gm", cascade = CascadeType.REMOVE)
-    private List<PeriodEntity> semestre = new ArrayList<>();
+    private List<PeriodEntity> periods = new ArrayList<>();
 
 }

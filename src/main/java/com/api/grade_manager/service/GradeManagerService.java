@@ -29,10 +29,10 @@ public class GradeManagerService {
         }
 
         GradeManagerEntity gm = new GradeManagerEntity();
-        gm.setNome(data.getName());
+        gm.setName(data.getName());
         database.save(gm);
 
-        return new CreateGMResponse(gm.getNome().trim());
+        return new CreateGMResponse(gm.getName().trim());
     }
 
     public void deleteGM(Long gmId){
@@ -45,7 +45,7 @@ public class GradeManagerService {
 
     public List<GradeManagerResponse> getGMResponse(){
 
-        return database.findAll().stream().map(gm -> new GradeManagerResponse(gm.getNome(), gm.getId(), gm.getSemestre().size())).toList();
+        return database.findAll().stream().map(gm -> new GradeManagerResponse(gm.getName(), gm.getId(), gm.getPeriods().size())).toList();
     }
 
     // Métodos Internos

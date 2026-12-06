@@ -32,7 +32,7 @@ public class SemesterService {
         PeriodEntity semester = new PeriodEntity();
         semester.setName(data.getName().trim());
         semester.setGm(gm);
-        gm.getSemestre().add(semester);
+        gm.getPeriods().add(semester);
 
         database.save(semester);
 
@@ -48,7 +48,7 @@ public class SemesterService {
         PeriodEntity semester = database.findByIdAndGmId(semesterId, gm.getId());
         if(semester == null) throw new SemesterNotFoundException(" Semestre não encontrado");
 
-        gm.getSemestre().remove(semester);
+        gm.getPeriods().remove(semester);
 
         database.delete(semester);
     }
