@@ -1,5 +1,6 @@
 package com.api.grade_manager.entity;
 
+import com.api.grade_manager.enums.CourseSituation;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,6 +26,9 @@ public class CourseEntity {
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.REMOVE)
     private List<GradeEntity> grades = new ArrayList<>();
+
+    @Enumerated(EnumType.STRING)
+    private CourseSituation situation;
 
     @ManyToOne
     private PeriodEntity period;

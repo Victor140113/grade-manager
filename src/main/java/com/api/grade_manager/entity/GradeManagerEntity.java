@@ -36,6 +36,10 @@ public class GradeManagerEntity {
 
     private Integer maxGradeScale;
 
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private UserEntity user;
+
     @OneToMany(mappedBy = "gm", cascade = CascadeType.REMOVE)
     private List<PeriodEntity> periods = new ArrayList<>();
 
