@@ -7,7 +7,7 @@ import com.api.grade_manager.entity.GradeManagerEntity;
 import com.api.grade_manager.entity.PeriodEntity;
 import com.api.grade_manager.exception.GMNotFoundException;
 import com.api.grade_manager.exception.SemesterNotFoundException;
-import com.api.grade_manager.repository.SemesterRepository;
+import com.api.grade_manager.repository.PeriodRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -17,7 +17,7 @@ import java.util.List;
 @Service
 public class SemesterService {
 
-    private final SemesterRepository database;
+    private final PeriodRepository database;
     private final GradeManagerService gmService;
 
     // Métodos Externos
